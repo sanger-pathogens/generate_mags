@@ -1,6 +1,6 @@
 process ASSEMBLY {
     tag "${sample_id}"
-    label 'cpu_4'
+    label 'cpu_8'
     label 'mem_32'
     label 'time_queue_from_normal'
 

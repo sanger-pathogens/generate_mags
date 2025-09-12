@@ -51,8 +51,9 @@ process BINNING {
     label 'time_queue_from_normal'
 
     publishDir enabled: params.keep_binning, mode: 'copy', path: "${params.outdir}/${sample_id}_saved_raw_bins/", pattern: "*_bins"
-
-    container 'quay.io/sangerpathogens/metawrap_custom:1.3.2-phred_locked-c3'
+    
+    // 1.3.2-phred_locked-c4 differs from previous by a conda-compliant build and a seed option in binning.sh, versions are the same
+    container 'quay.io/sangerpathogens/metawrap_custom:1.3.2-phred_locked-c4'
 
     input:
     tuple val(sample_id), file(first_read), file(second_read)
@@ -87,7 +88,7 @@ process BINNING {
     assembly_file="final_assembly.fasta"
     """
     pwd > binning_workdir.txt
-    metawrap binning -a $assembly_file -o binning $first_read $second_read
+    metawrap binning -a $assembly_file -o binning $first_read $second_read --seed 1234
     """
 }
 

@@ -4,7 +4,7 @@ process ASSEMBLY {
     label 'mem_32'
     label 'time_queue_from_normal'
 
-    container 'quay.io/sangerpathogens/metawrap_custom:1.3.2-phred_locked-c3'
+    container 'quay.io/sangerpathogens/metawrap_custom:1.3.2-phred_locked-c4'
 
     publishDir enabled: params.keep_assembly, mode: 'copy', path: "${params.outdir}/${sample_id}_saved_raw_assemblies/", pattern: "${sample_id}*.{fa,fasta,gfa}"
 
@@ -98,7 +98,7 @@ process BIN_REFINEMENT {
     label 'mem_64'
     label 'time_queue_from_normal'
 
-    container 'quay.io/sangerpathogens/metawrap_custom:1.3.2-phred_locked-c3'
+    container 'quay.io/sangerpathogens/metawrap_custom:1.3.2-phred_locked-c4'
 
     if (params.keep_allbins) { 
         publishDir path: "${params.outdir}", mode: 'copy', pattern: "*_bin_refinement_outdir"
@@ -175,7 +175,7 @@ process REASSEMBLE_BINS {
     label 'mem_64'
     label 'time_queue_from_normal'
 
-    container 'quay.io/sangerpathogens/metawrap_custom:1.3.2-phred_locked-c3'
+    container 'quay.io/sangerpathogens/metawrap_custom:1.3.2-phred_locked-c4'
 
     publishDir "${params.outdir}/${sample_id}_reassemble_bins_outdir", mode: 'copy', overwrite: true, pattern: '*.{fa,stats}'
     

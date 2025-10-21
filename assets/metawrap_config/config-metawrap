@@ -1,0 +1,23 @@
+# Paths to metaWRAP scripts (dont have to modify)
+mw_path=$(which metawrap)
+bin_path=${mw_path%/*}
+SOFT=${bin_path}/metawrap-scripts
+PIPES=${bin_path}/metawrap-modules
+
+# OPTIONAL databases (see 'Databases' section of metaWRAP README for details)
+# Path to kraken standard database
+KRAKEN2_DB=${KRAKEN2_DB:-/data/pam/software/kraken2/standard/k2_standard_20250402}
+
+# Path to indexed human genome (see metaWRAP website for guide). This includes files hg38.bitmask and hg38.srprism.*
+# This database is not currently available in the Sanger Pathogens environment.
+# If required, please request installation by creating an RT ticket on path-help
+#
+BMTAGGER_DB=${BMTAGGER_DB:-/data/pam/software/bmtagger/}
+
+# Paths to BLAST databases.
+# This has to be the NT v4 database.
+BLASTDB=${BLASTDB_NT:-/data/pam/software/blast/v4/nt}
+
+# Path to the NCBI_tax (taxonomy) database
+TAXDUMP=${TAXDUMP:-/data/pam/software/ncbi_taxonomy/2025_06_19}
+

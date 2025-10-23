@@ -125,7 +125,7 @@ Sequencing reads input parameters
 
 There are two ways of providing input reads, which can be combined
       1) through direct input of compressed fastq sequence reads files. This kind of input is passed by specifying the paths to the
-      read files via a manifest listing the pair of read files pertaining to a sample, one per row.
+      read files via a manifest listing the pair of read files pertaing to a sample, one per row.
 
       --manifest_of_reads
             default: false
@@ -191,7 +191,7 @@ Alternatively, the user can provide a CSV-format manifest listing a batch of suc
             delete intermediate CRAM files downloaded from IRODS in work/ folder
       --preexisting_fastq_tag
             default: raw_fastq
-            if the expected output fastq files exist in the folder named like this under the result folder for the sample e.g. in results/12345_1#67/raw_fastq/12345_1#67_1.fastq.gz,
+            if the expected ouput fastq files exist in the folder named like this under the result folder for the sample e.g. in results/12345_1#67/raw_fastq/12345_1#67_1.fastq.gz,
             then skip download and any further processing for this sample.
       --split_sep_for_ID_from_fastq
             default: _1.fastq
@@ -213,7 +213,7 @@ Alternatively, the user can provide a CSV-format manifest listing a batch of suc
             If the data is very large instead start from the week queue with more memory (10GB)
       --read_type
             default: Illumina
-            Platform the data you wish to receive was sequenced on Illumina|ont
+            Platform the data you wish to recieve was sequenced on Illumina|ont
 -----------------------------------------------------------------
  General Options
       --manifest
@@ -257,6 +257,16 @@ Alternatively, the user can provide a CSV-format manifest listing a batch of suc
       --skip_reassembly
             default: false
             Skip reassembly step. (optional)
+
+-----------------------------------------------------------------
+ Database Options
+      --bmtagger_db
+            default: /data/pam/software/bmtagger
+            Path to parent directory of bmtagger index of host genome.
+
+      --bmtagger_host
+            default: T2T-CHM13v2.0
+            Name of the stem of bmtagger index files. For instance, if index files are named like hg38.srprism.*, then 'hg38' is the filename stem.
 
 -----------------------------------------------------------------
  Additional Options

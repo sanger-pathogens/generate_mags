@@ -14,6 +14,50 @@
 
 There are 5 stages in this pipeline: QC, assembly, binning, bin refinement, and bin reassembly.
 
+## Requirements
+
+### Software
+
+- A Unix-like operating system environment (e.g. Linux, macOS, Windows with [WSL](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux)) with Bash 3.2 or later.
+- Java 11 or later ([OpenJDK](https://openjdk.org/)) as a nextflow dependency
+- [nextflow](https://www.nextflow.io/) as workflow management system
+- [Docker](https://www.docker.com/) or [Singularity](https://sylabs.io/singularity/) for pipeline dependency management
+
+### Hardware
+
+- \>= 64GB RAM
+- \>= 8 CPUs/cores
+- Enough space for images (\> 10GB) and intermediate data
+
+## Dependency Installation
+
+- **Linux / macOS**
+
+  - Install [Java and Nextflow](https://www.nextflow.io/docs/latest/install.html)
+  - Install any of:
+    - [Docker Desktop](https://docs.docker.com/desktop/install) (recommended)
+    - [Docker Engine](https://docs.docker.com/engine/install)
+    - [Singularity](https://docs.sylabs.io/guides/latest/user-guide/quick_start.html)
+
+- **Windows (with WSL)**
+
+  - Install [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) by Microsoft
+  - Install [Java and Nextflow](https://www.nextflow.io/docs/latest/install.html)
+  - Install [Docker Desktop with WSL integration](https://docs.docker.com/desktop/wsl/)
+
+- Troubleshooting:
+  - After installation of Java, you may need to `export JAVA_ARG=$(which java)` to ensure successful nextflow installation.
+  - Docker will usually require administrator privileges, so you may have to seek approval if using a managed machine (better to use `conda` in this case).
+  - After installation of Docker Desktop on macOS, you might need to [allow Docker to access more system resources](https://docs.docker.com/desktop/settings/mac/), especially CPU and Memory, to match pipeline hardware requirements.
+
+## Databases
+
+The pipeline requires two databases to work:
+
+- `bmtagger` index for a host genome (to remove host reads). This database must be built using `bmtagger` tools. Instructions for building an Human genome (hg38) index are provided [here](https://github.com/bxlab/metaWRAP/blob/master/installation/database_installation.md#making-host-genome-index-for-bmtagger). Similar steps should be applicable for other genome references.
+  > NOTE: The path to the parent directory of database files is provided to `--bmtagger_db`, while the `--bmtagger_host` option must be used to specify the stem of the database index file. For instance, if you generated index files like `hg38.srprism.*` in `/path/to/db/` then specify `--bmtagger_db /path/to/db/ --bmtagger_host hg38`.
+- `checkm` database: This database is not currently configurable, but is bundled directly inside the container used by the process that requires it. The version of the bundled database is `Version 2015-01-16` which can also be downloaded [here](https://zenodo.org/records/7401545#.Y44ymHbMJD8).
+
 ## Getting started
 
 ### Running on the farm (Sanger HPC clusters)
@@ -213,6 +257,16 @@ Alternatively, the user can provide a CSV-format manifest listing a batch of suc
       --skip_reassembly
             default: false
             Skip reassembly step. (optional)
+
+-----------------------------------------------------------------
+ Database Options
+      --bmtagger_db
+            default: /data/pam/software/bmtagger
+            Path to parent directory of bmtagger index of host genome.
+
+      --bmtagger_host
+            default: T2T-CHM13v2.0
+            Name of the stem of bmtagger index files. For instance, if index files are named like hg38.srprism.*, then 'hg38' is the filename stem.
 
 -----------------------------------------------------------------
  Additional Options

@@ -119,48 +119,48 @@ results/
 
 **General options**
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `--manifest` | `path` | (required) | Input manifest CSV with header `ID,R1,R2`. |
-| `--outdir` | `path` | `./results` | Directory where results are written. |
+| Option       | Type   | Default     | Description                                |
+| ------------ | ------ | ----------- | ------------------------------------------ |
+| `--manifest` | `path` | (required)  | Input manifest CSV with header `ID,R1,R2`. |
+| `--outdir`   | `path` | `./results` | Directory where results are written.       |
 
 ---
 
 **QC options**
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `--skip_qc` | `boolean` | `false` | Skip MetaWrap QC (adapter trimming and host read removal). |
+| Option               | Type      | Default | Description                                                              |
+| -------------------- | --------- | ------- | ------------------------------------------------------------------------ |
+| `--skip_qc`          | `boolean` | `false` | Skip MetaWrap QC (adapter trimming and host read removal).               |
 | `--keep_metawrap_qc` | `boolean` | `false` | Retain MetaWrap QC output files (cleaned reads, host reads, statistics). |
 
 ---
 
 **Assembly and binning options**
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `--keep_assembly` | `boolean` | `false` | Retain raw assembly FASTA files. |
-| `--keep_binning` | `boolean` | `false` | Retain raw binning output files. |
-| `--keep_allbins` | `boolean` | `false` | Retain bin refinement output (all binner outputs and stats). |
-| `--fastspades` | `boolean` | `false` | Use the `--fast` option for SPAdes assembly. |
+| Option            | Type      | Default | Description                                                  |
+| ----------------- | --------- | ------- | ------------------------------------------------------------ |
+| `--keep_assembly` | `boolean` | `false` | Retain raw assembly FASTA files.                             |
+| `--keep_binning`  | `boolean` | `false` | Retain raw binning output files.                             |
+| `--keep_allbins`  | `boolean` | `false` | Retain bin refinement output (all binner outputs and stats). |
+| `--fastspades`    | `boolean` | `false` | Use the `--fast` option for SPAdes assembly.                 |
 
 ---
 
 **Reassembly options**
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `--skip_reassembly` | `boolean` | `false` | Skip bin reassembly. |
+| Option              | Type      | Default | Description                         |
+| ------------------- | --------- | ------- | ----------------------------------- |
+| `--skip_reassembly` | `boolean` | `false` | Skip bin reassembly.                |
 | `--keep_reassembly` | `boolean` | `false` | Retain bin reassembly output files. |
 
 ---
 
 **Database options**
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `--bmtagger_db` | `path` | `/data/pam/software/bmtagger` | Path to BMTagger host genome index directory. |
-| `--bmtagger_host` | `string` | `T2T-CHM13v2.0` | Stem of the BMTagger index file names (e.g. for `hg38.srprism.*`, use `hg38`). |
+| Option            | Type     | Default                       | Description                                                                    |
+| ----------------- | -------- | ----------------------------- | ------------------------------------------------------------------------------ |
+| `--bmtagger_db`   | `path`   | `/data/pam/software/bmtagger` | Path to BMTagger host genome index directory.                                  |
+| `--bmtagger_host` | `string` | `T2T-CHM13v2.0`               | Stem of the BMTagger index file names (e.g. for `hg38.srprism.*`, use `hg38`). |
 
 ### Advanced usage
 
@@ -196,9 +196,9 @@ All software dependencies are containerised within the MetaWRAP custom image. Th
 
 ## Software versions
 
-| Software | Version | Image |
-| --- | --- | --- |
-| MetaWRAP (metaSPAdes, MEGAHIT, MetaBat2, MaxBin2, CONCOCT, CheckM1) | 1.3.2 | `quay.io/sangerpathogens/metawrap_custom:1.3.2-phred_locked-c3` |
+| Software                                                            | Version | Image                                                           |
+| ------------------------------------------------------------------- | ------- | --------------------------------------------------------------- |
+| MetaWRAP (metaSPAdes, MEGAHIT, MetaBat2, MaxBin2, CONCOCT, CheckM1) | 1.3.2   | `quay.io/sangerpathogens/metawrap_custom:1.3.2-phred_locked-c3` |
 
 See `modules/` for pinned container versions.
 

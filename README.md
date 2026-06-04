@@ -108,23 +108,29 @@ Results are written to `--outdir` (default: `./results`):
 
 ```
 results/
-  metawrap_qc/                              # QC output (if --keep_metawrap_qc)
-    cleaned_reads/                          # Host-removed read FASTQs
-    host_reads/
-    read_removal_statistics.csv
+  metawrap_qc/
+    cleaned_reads/
+      <sample_ID>_clean_1.fastq.gz          # Host-removed forward reads
+      <sample_ID>_clean_2.fastq.gz          # Host-removed reverse reads
+    read_removal_statistics.csv             # Read removal statistics
+  host_reads/
+    <sample_ID>_host_1.fastq.gz            # Host reads (if --publish_host_reads)
+    <sample_ID>_host_2.fastq.gz
   <sample_ID>_saved_raw_assemblies/         # Assembly output (if --keep_assembly)
     <sample_ID>_metaspades_contigs.fasta
     <sample_ID>_megahit_final.contigs.fa
+    <sample_ID>_assembly_graph_with_scaffolds.gfa
     <sample_ID>_scaffolds.fasta
   <sample_ID>_saved_raw_bins/               # Binning output (if --keep_binning)
+    *_bins/
   <sample_ID>_bin_refinement_outdir/        # Bin refinement output (if --keep_allbins)
     metawrap_50_5_bins/                     # Final consolidated bins (completeness ≥50%, contamination ≤5%)
     concoct_bins/
     maxbin2_bins/
     metabat2_bins/
-  <sample_ID>_reassemble_bins_outdir/       # Reassembled bins (if --keep_reassembly)
-    <sample_ID>_bin.<N>.<orig|strict|permissive>.fa
-    <sample_ID>_reassembled_bins.stats
+  <sample_ID>_reassemble_bins_outdir/       # Reassembled bins (if --skip_reassembly false)
+    <sample_ID>_*.fa
+    <sample_ID>_*.stats
 ```
 
 ### Parameters

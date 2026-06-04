@@ -220,7 +220,9 @@ See `modules/` for pinned container versions.
 - **BMTagger database not found**: ensure `--bmtagger_db` points to the directory containing the BMTagger index files and `--bmtagger_host` matches the file stem.
 - **`-resume` does not restart correctly**: intermediate files may have been deleted by cleanup processes. Use `--keep_*` options to retain files needed for resuming.
 - **Resuming a failed run**: add `-resume` to restart from cached intermediate results (only works if relevant intermediate files were kept).
-- For further help, check `.nextflow.log` and the per-process logs in the `work/` directory.
+- For further help, check `.nextflow.log` and the per-process `.command.log` logs in the `work/` directory.
+
+Sanger users may find [this page](https://ssg-confluence.internal.sanger.ac.uk/spaces/PaMI/pages/181078206/General+pipeline+info#Generalpipelineinfo-Troubleshootingafailedpipelinerunandsendingabugreport) useful for troubleshooting Nextflow pipeline runs.
 
 ## Issues and Contributions
 
